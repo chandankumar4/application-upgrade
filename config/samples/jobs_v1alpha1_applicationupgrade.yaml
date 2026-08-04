@@ -1,0 +1,16 @@
+apiVersion: jobs.job.example.com/v1alpha1
+kind: ApplicationUpgrade
+metadata:
+  labels:
+    app.kubernetes.io/name: application-upgrade
+    app.kubernetes.io/managed-by: kustomize
+  name: job-processing-upgrade
+spec:
+  workerRef:
+    name: job-worker
+    namespace: default
+    image: nginx:1.27.4
+  apiRef:
+    name: job-api
+    namespace: default
+    image: nginx:1.27.4
