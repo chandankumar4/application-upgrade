@@ -21,6 +21,17 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 )
 
+const (
+	DeploymentAnnotationUpgradeState = "upgrade.job.io/state"
+	DeploymentLabelUpgradeState      = "app.kubernetes.io/version"
+)
+
+const (
+	DeploymentAnnotationUpgradeStateUpgrading = "Upgrading"
+	DeploymentAnnotationUpgradeStateCompleted = "Completed"
+	DeploymentAnnotationUpgradeStateFailed    = "Failed"
+)
+
 type UpgradePhase string
 
 const (
@@ -43,6 +54,17 @@ const (
 	PhaseFailed UpgradePhase = "Failed"
 )
 
+type ConditionType string
+
+const (
+	// ConditionTypeWorkerReady indicates that the worker component is ready
+	ConditionTypeWorkerReady ConditionType = "WorkerReady"
+	// ConditionTypeAPIReady indicates that the API component is ready
+	ConditionTypeAPIReady ConditionType = "APIReady"
+	// ConditionTypeProgressing indicates that the upgrade operation is in progress
+	ConditionTypeProgressing ConditionType = "Progressing"
+)
+
 // ApplicationUpgradeSpec defines the desired state of ApplicationUpgrade
 type ApplicationUpgradeSpec struct {
 	// INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
@@ -61,8 +83,8 @@ type ComponentReference struct {
 	Name string `json:"name"`
 	// Namespace is the namespace of the component
 	Namespace string `json:"namespace"`
-	// Image is the container image of the component on which the upgrade will be performed
-	Image string `json:"image"`
+	// Version is the target version of the component to upgrade to.
+	Version string `json:"version"`
 }
 
 // ApplicationUpgradeStatus defines the observed state of ApplicationUpgrade.

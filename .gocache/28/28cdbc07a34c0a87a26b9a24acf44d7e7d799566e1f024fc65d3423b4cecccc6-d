@@ -1,0 +1,3 @@
+./applicationupgrade_types.go
+./groupversion_info.go
+./zz_generated.deepcopy.go

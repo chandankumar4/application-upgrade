@@ -34,7 +34,7 @@ import (
 )
 
 // namespace where the project is deployed in
-const namespace = "application-upgrade-system"
+const namespace = "default"
 
 // serviceAccountName created for the project
 const serviceAccountName = "application-upgrade-controller-manager"

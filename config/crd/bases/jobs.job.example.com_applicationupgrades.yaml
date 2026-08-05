@@ -44,39 +44,39 @@ spec:
                 description: APIRef contains the value related to API(Component A)
                   like name, namespace and Image
                 properties:
-                  image:
-                    description: Image is the container image of the component on
-                      which the upgrade will be performed
-                    type: string
                   name:
                     description: Name is the name of the component
                     type: string
                   namespace:
                     description: Namespace is the namespace of the component
                     type: string
+                  version:
+                    description: Version is the target version of the component to
+                      upgrade to.
+                    type: string
                 required:
-                - image
                 - name
                 - namespace
+                - version
                 type: object
               workerRef:
                 description: WorkerRef contains the value related to worker(Component
                   B) like name, namespace and Image
                 properties:
-                  image:
-                    description: Image is the container image of the component on
-                      which the upgrade will be performed
-                    type: string
                   name:
                     description: Name is the name of the component
                     type: string
                   namespace:
                     description: Namespace is the namespace of the component
                     type: string
+                  version:
+                    description: Version is the target version of the component to
+                      upgrade to.
+                    type: string
                 required:
-                - image
                 - name
                 - namespace
+                - version
                 type: object
             required:
             - apiRef
