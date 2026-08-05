@@ -80,11 +80,11 @@ func (r *ApplicationUpgradeReconciler) updateDeployment(ctx context.Context, nam
 		if targetVersion != "" {
 			// Update deployment labels
 			if deployment.Labels != nil {
-				deployment.Labels[jobsv1alpha1.DeploymentLabelUpgradeState] = targetVersion
+				deployment.Labels[jobsv1alpha1.DeploymentLabelUpgradeVersion] = targetVersion
 			}
 			// Update pod template labels
 			if deployment.Spec.Template.Labels != nil {
-				deployment.Spec.Template.Labels[jobsv1alpha1.DeploymentLabelUpgradeState] = targetVersion
+				deployment.Spec.Template.Labels[jobsv1alpha1.DeploymentLabelUpgradeVersion] = targetVersion
 			}
 			container := &deployment.Spec.Template.Spec.Containers[0]
 			// Update image tag

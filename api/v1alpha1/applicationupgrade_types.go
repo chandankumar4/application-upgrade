@@ -23,7 +23,7 @@ import (
 
 const (
 	DeploymentAnnotationUpgradeState = "upgrade.job.io/state"
-	DeploymentLabelUpgradeState      = "app.kubernetes.io/version"
+	DeploymentLabelUpgradeVersion    = "app.kubernetes.io/version"
 )
 
 const (
